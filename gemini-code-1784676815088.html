@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruits Grand Ocean Bazaar | المتجر الأسطوري</title>
+    <!-- الأيقونات والخطوط الحيوية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================
+           [1] إعدادات الألوان الطابع البحري الكرتوني الفاخر 
+           ================================---------- */
+        :root {
+            --bg-deep: #030a17;         /* أزرق بحري عميق فخم */
+            --bg-card: #0d1b2a;         /* لون الكروت الداكن الأنيق */
+            --sea-wave: #00b4d8;        /* أزرق سماوي مفعم بالحيوية */
+            --sea-bright: #90e0ef;      /* أزرق فاتح براق */
+            --accent-gold: #ffb703;     /* أصفر ذهبي حماسي */
+            --gold-glow: rgba(255, 183, 3, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.8;
+            padding-top: 110px;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(0, 180, 216, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(255, 183, 3, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* ==========================================
+           [2] الهيدر الاحترافي (الشعار، البحث، تسجيل الدخول، والسلة)
+           ================================---------- */
+        header {
+            background: rgba(3, 10, 23, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 5%;
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 3px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        /* [هنا تعديل شعار المتجر] */
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, var(--accent-gold), #fb8500);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; color: #000;
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .logo-text {
+            font-size: 22px; font-weight: 900;
+            background: linear-gradient(135deg, #ffb703, #90e0ef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex; align-items: center; gap: 12px;
+        }
+
+        /* [هنا تعديل زر اللغة] */
+        .lang-btn {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-main);
+            padding: 8px 14px; border-radius: 20px;
+            cursor: pointer; font-weight: bold; font-size: 13px;
+            transition: var(--transition);
+        }
+        .lang-btn:hover { background: var(--sea-wave); border-color: var(--sea-wave); color: #000; }
+
+        /* [هنا تعديل شريط البحث] */
+        .search-box {
+            position: relative; display: flex; align-items: center;
+        }
+        .search-box input {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 16px 8px 38px;
+            border-radius: 30px; color: var(--text-main);
+            font-size: 13px; outline: none; width: 200px;
+            transition: var(--transition);
+        }
+        .search-box input:focus {
+            width: 250px; border-color: var(--accent-gold);
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+        .search-box i { position: absolute; right: 14px; color: var(--accent-gold); font-size: 13px; }
+        body[dir="ltr"] .search-box input { padding: 8px 38px 8px 16px; }
+        body[dir="ltr"] .search-box i { right: auto; left: 14px; }
+
+        /* [هنا تعديل زر تسجيل الدخول والحقيبة] */
+        .user-chip, .btn-main {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-main);
+            padding: 8px 16px; border-radius: 30px;
+            cursor: pointer; font-weight: 700; font-size: 13px;
+            display: flex; align-items: center; gap: 8px;
+            transition: var(--transition);
+        }
+        .user-chip:hover, .btn-main:hover {
+            border-color: var(--sea-wave); background: rgba(0, 180, 216, 0.15);
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, var(--accent-gold), #fb8500);
+            color: #000; border: none; font-weight: 900;
+            box-shadow: 0 4px 15px var(--gold-glow);
+        }
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 183, 3, 0.7); background: linear-gradient(135deg, var(--accent-gold), #fb8500); }
+
+        .cart-badge {
+            background: #ff4d6d; color: #fff; font-size: 11px;
+            padding: 2px 7px; border-radius: 50%; font-weight: bold;
+        }
+
+        /* ==========================================
+           [3] بانر الترحيب الكرتوني البحري الفخم
+           ================================---------- */
+        .hero {
+            background: linear-gradient(rgba(3, 10, 23, 0.75), rgba(3, 10, 23, 0.9)), url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1600&auto=format&fit=crop') center/cover;
+            text-align: center; padding: 80px 20px;
+            margin: 0 auto 40px; max-width: 1300px;
+            border-radius: var(--radius);
+            border: 2px solid var(--sea-wave);
+            box-shadow: var(--shadow);
+            position: relative; overflow: hidden;
+        }
+        .hero h1 {
+            font-size: 40px; font-weight: 900; margin-bottom: 12px;
+            color: #fff; text-shadow: 0 0 25px rgba(0, 180, 216, 0.7);
+        }
+        .hero h1 span { color: var(--accent-gold); text-shadow: 0 0 25px var(--gold-glow); }
+        .hero p { font-size: 16px; color: var(--text-muted); max-width: 700px; margin: 0 auto; }
+
+        /* ==========================================
+           [4] شبكة المنتجات والأقسام
+           ================================---------- */
+        .container {
+            max-width: 1300px; margin: 0 auto; padding: 0 25px 60px;
+        }
+
+        .categories {
+            display: flex; justify-content: center; gap: 10px;
+            margin-bottom: 35px; flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 10px 24px; border-radius: 30px;
+            cursor: pointer; font-weight: 700; color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: linear-gradient(135deg, var(--sea-wave), #0077b6);
+            color: #fff; border-color: var(--sea-wave);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 180, 216, 0.4);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden; box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex; flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.08);
+            cursor: pointer; position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.9), 0 0 20px var(--gold-glow);
+        }
+
+        /* [هنا تعديل أيقونة المنتج وشعاره] */
+        .product-icon-box {
+            height: 180px;
+            background: radial-gradient(circle, #102a43 0%, #030a17 100%);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; font-size: 65px; color: var(--accent-gold);
+            transition: var(--transition);
+        }
+        .product-card:hover .product-icon-box { transform: scale(1.05); }
+
+        .rarity-tag {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(0,0,0,0.7); border: 1px solid var(--sea-wave);
+            color: var(--sea-wave); font-size: 11px; font-weight: 900;
+            padding: 4px 10px; border-radius: 20px; backdrop-filter: blur(5px);
+        }
+        body[dir="ltr"] .rarity-tag { right: auto; left: 12px; }
+
+        .product-content {
+            padding: 20px; display: flex; flex-direction: column; flex-grow: 1;
+        }
+        .product-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+        .product-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; flex-grow: 1; }
+
+        .product-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px; margin-top: auto;
+        }
+        .product-price { font-size: 18px; font-weight: 900; color: var(--accent-gold); }
+        .buy-btn {
+            background: rgba(255,255,255,0.08); color: #fff;
+            border: 1px solid rgba(255,255,255,0.2); padding: 8px 16px;
+            border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 13px;
+            transition: var(--transition);
+        }
+        .buy-btn:hover { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); box-shadow: 0 0 12px var(--gold-glow); }
+
+        /* ==========================================
+           [5] النوافذ المنبثقة والسلة الجانبية (Drawer & Modals)
+           ================================---------- */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+            z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition);
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        /* السلة الجانبية */
+        .drawer {
+            position: fixed; top: 0; right: -420px; width: 400px; height: 100%;
+            background: var(--bg-card); z-index: 2100;
+            box-shadow: -20px 0 50px rgba(0,0,0,0.9);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; flex-direction: column; border-left: 2px solid var(--accent-gold);
+        }
+        body[dir="ltr"] .drawer { right: auto; left: -420px; border-left: none; border-right: 2px solid var(--accent-gold); transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .drawer.active { right: 0; }
+        body[dir="ltr"] .drawer.active { left: 0; right: auto; }
+
+        .drawer-header {
+            padding: 20px; background: var(--bg-deep);
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid rgba(255, 183, 3, 0.2);
+        }
+        .drawer-header h3 { color: var(--accent-gold); font-size: 16px; font-weight: 900; }
+        .close-icon { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; }
+
+        .drawer-body { padding: 20px; flex-grow: 1; overflow-y: auto; }
+        .cart-item {
+            display: flex; align-items: center; gap: 12px; padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .cart-item-icon {
+            width: 50px; height: 50px; background: #102a43; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--accent-gold);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .cart-item-details { flex-grow: 1; }
+        .cart-item-title { font-size: 13px; font-weight: 800; }
+        .cart-item-price { font-size: 12px; color: var(--accent-gold); font-weight: 700; }
+        .qty-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+        .qty-ctrl button { background: rgba(255,255,255,0.1); border: none; width: 22px; height: 22px; border-radius: 6px; color: #fff; cursor: pointer; font-weight: bold; }
+        .del-btn { background: none; border: none; color: #ff4d6d; cursor: pointer; font-size: 15px; }
+
+        .drawer-footer { padding: 20px; background: var(--bg-deep); border-top: 1px solid rgba(255,255,255,0.1); }
+        .total-row { display: flex; justify-content: space-between; font-size: 16px; font-weight: 900; margin-bottom: 15px; }
+
+        .btn-full {
+            width: 100%; background: linear-gradient(135deg, var(--accent-gold), #fb8500);
+            color: #000; border: none; padding: 14px; border-radius: 12px;
+            font-weight: 900; font-size: 15px; cursor: pointer; transition: var(--transition);
+            box-shadow: 0 4px 15px var(--gold-glow);
+        }
+        .btn-full:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 183, 3, 0.7); }
+
+        /* النافذة المنبثقة العامة (Modal) */
+        .modal-box {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.85);
+            background: var(--bg-card); width: 90%; max-width: 440px;
+            border-radius: var(--radius); box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+            z-index: 2200; opacity: 0; visibility: hidden; transition: var(--transition);
+            border: 2px solid var(--accent-gold); overflow: hidden;
+        }
+        .modal-box.show { transform: translate(-50%, -50%) scale(1); opacity: 1; visibility: visible; }
+        .modal-body-content { padding: 25px; max-height: 75vh; overflow-y: auto; text-align: center; }
+
+        .form-group { margin-bottom: 16px; text-align: right; }
+        body[dir="ltr"] .form-group { text-align: left; }
+        .form-group label { display: block; font-weight: 800; margin-bottom: 6px; font-size: 13px; color: var(--text-muted); }
+        .form-group input {
+            width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; color: #fff; outline: none; font-size: 14px;
+        }
+        .form-group input:focus { border-color: var(--accent-gold); box-shadow: 0 0 15px var(--gold-glow); }
+
+        .auth-switch { text-align: center; margin-top: 15px; font-size: 13px; color: var(--text-muted); }
+        .auth-switch span { color: var(--accent-gold); cursor: pointer; font-weight: bold; text-decoration: underline; }
+
+        /* إشعارات Toast الحية */
+        .toast {
+            position: fixed; bottom: 30px; left: 30px; background: var(--bg-deep); color: #fff;
+            padding: 14px 22px; border-radius: 12px; box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+            z-index: 2500; display: flex; align-items: center; gap: 10px;
+            transform: translateY(120px); opacity: 0; transition: var(--transition);
+            border: 1px solid var(--accent-gold);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        footer { background: var(--bg-deep); text-align: center; padding: 25px; font-size: 13px; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.08); }
+
+        @media (max-width: 768px) {
+            .search-box { display: none; }
+            .drawer { width: 100%; right: -100%; }
+            body[dir="ltr"] .drawer { left: -100%; }
+            .hero h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+       [6] الهيدر (يمكنك تعديل الشعار والعنوان هنا)
+       ================================---------- -->
+    <header>
+        <div class="logo-box" onclick="location.reload()">
+            <div class="logo-icon"><i class="fas fa-anchor"></i></div>
+            <span class="logo-text" id="logoText">Blox Bazaar</span>
+        </div>
+        <div class="header-actions">
+            <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">English 🌐</button>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن فاكهة، سيف..." onkeyup="filterProducts()">
+                <i class="fas fa-search"></i>
+            </div>
+            <button class="user-chip" onclick="openAuthModal('login')">
+                <i class="fas fa-user-circle" style="color: var(--accent-gold); font-size: 16px;"></i>
+                <span id="userNameDisplay">تسجيل الدخول</span>
+            </button>
+            <button class="btn-main" onclick="toggleCartDrawer()">
+                <i class="fas fa-shopping-bag"></i> <span id="cartBtnText">الحقيبة</span>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+       [7] بانر الترحيب الرئيسي
+       ================================---------- -->
+    <section class="hero">
+        <h1 id="heroTitle">متجر فواكه وبحار <span>Blox Fruits الأسطوري</span></h1>
+        <p id="heroDesc">استمتع بأقوى فواكه الشيطان الأسطورية، السيوف الخارقة، وتعزيزات الخبرة بأسعار طبيعية بالريال السعودي مع تسليم فوري وآمن!</p>
+    </section>
+
+    <!-- محتوى المتجر والأقسام -->
+    <div class="container">
+        <div class="categories">
+            <button class="cat-btn active" onclick="filterCategory('all', this)" id="catAll">كل العناصر</button>
+            <button class="cat-btn" onclick="filterCategory('fruit', this)" id="catFruit">فواكه الشيطان 🍎</button>
+            <button class="cat-btn" onclick="filterCategory('sword', this)" id="catSword">السيوف الأسطورية ⚔️</button>
+            <button class="cat-btn" onclick="filterCategory('boost', this)" id="catBoost">تعزيزات الخبرة ⚡</button>
+        </div>
+
+        <!-- شبكة المنتجات -->
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- الخلفية المظلمة المشتركة -->
+    <div class="overlay" id="mainOverlay" onclick="closeEverything()"></div>
+
+    <!-- ==========================================
+       [8] السلة الجانبية (Drawer)
+       ================================---------- -->
+    <div class="drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3 id="cartHeaderTitle"><i class="fas fa-shopping-bag"></i> حقيبة المشتريات</h3>
+            <button class="close-icon" onclick="toggleCartDrawer()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-body" id="cartItemsList">
+            <div style="text-align: center; color: var(--text-muted); margin-top: 60px;">
+                <i class="fas fa-box-open" style="font-size: 50px; margin-bottom: 12px; opacity: 0.3;"></i>
+                <p id="emptyCartText">الحقيبة فارغة حالياً</p>
+            </div>
+        </div>
+        <div class="drawer-footer">
+            <div class="total-row">
+                <span id="totalLabel">المجموع:</span>
+                <span id="cartTotal" style="color: var(--accent-gold);">0 ر.س</span>
+            </div>
+            <button class="btn-full" onclick="checkoutOrder()" id="checkoutBtnText">تأكيد الطلب ودفع بالريال</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+       [9] نافذة تفاصيل المنتج (Modal) - تظهر عند الضغط على أي منتج
+       ================================---------- -->
+    <div class="modal-box" id="productModal">
+        <div class="drawer-header">
+            <h3 id="modalHeaderTitle" style="color: var(--accent-gold); font-size: 15px;">تفاصيل المنتج</h3>
+            <button class="close-icon" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body-content">
+            <div id="modalProductIcon" style="font-size: 70px; color: var(--accent-gold); margin-bottom: 12px;"><i class="fas fa-apple-alt"></i></div>
+            <h2 id="modalProductName" style="font-size: 20px; font-weight: 900; margin-bottom: 8px;">اسم المنتج</h2>
+            <p id="modalProductDesc" style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">الوصف التفصيلي...</p>
+            <div id="modalProductPrice" style="font-size: 22px; font-weight: 900; color: var(--accent-gold); margin-bottom: 20px;">0 ر.س</div>
+            <button class="btn-full" id="modalAddCartBtn" onclick="addModalItemToCart()">إضافة إلى السلة</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+       [10] نافذة تسجيل الدخول / إنشاء حساب
+       ================================---------- -->
+    <div class="modal-box" id="authModal">
+        <div class="drawer-header">
+            <h3 id="authModalTitle"><i class="fas fa-user-lock"></i> ربط حساب روبلوكس</h3>
+            <button class="close-icon" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body-content">
+            <form onsubmit="handleAuthSubmit(event)">
+                <div class="form-group" id="regNameGroup" style="display: none;">
+                    <label id="labelRobloxName">اسم اللاعب في روبلوكس (Roblox Username)</label>
+                    <input type="text" id="regName" placeholder="مثال: zKing_Blox">
+                </div>
+                <div class="form-group">
+                    <label id="labelEmail">البريد الإلكتروني أو اسم المستخدم</label>
+                    <input type="text" id="authEmail" required placeholder="name@roblox.com">
+                </div>
+                <div class="form-group">
+                    <label id="labelPass">كلمة المرور</label>
+                    <input type="password" id="authPass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-full" id="authSubmitBtn">تسجيل الدخول</button>
+            </form>
+            <div class="auth-switch" id="authSwitchText">
+                ليس لديك حساب؟ <span onclick="toggleAuthMode()">إنشاء حساب جديد</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار Toast الحركي -->
+    <div class="toast" id="toastBox">
+        <i class="fas fa-check-circle" style="color: var(--accent-gold); font-size: 20px;"></i>
+        <span id="toastMsg">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p id="footerText">Blox Fruits Grand Bazaar &copy; 2026 - غير مرتبطة رسمياً بشركة Roblox Corporation</p>
+    </footer>
+
+    <!-- ==========================================
+       [11] السكربت البرمجي الكامل والمنظم
+       ================================---------- -->
+    <script>
+        /* [هنا تعديل بيانات المنتجات، الأسعار بالريال، الأيقونات، والوصف] */
+        const products = [
+            { 
+                id: 1, 
+                nameAr: "فاكهة التنين الأسطورية (Dragon)", 
+                nameEn: "Mythical Dragon Fruit", 
+                category: "fruit", 
+                price: 145, 
+                icon: "fa-dragon", 
+                rarityAr: "أُسطوري Mythic", 
+                rarityEn: "Mythic",
+                descAr: "فاكهة تحول قوية جداً تمنحك قدرات تنين مدمرة وضرر هائل في الحروب والغارات.", 
+                descEn: "The ultimate transformation mythic fruit with destructive power." 
+            },
+            { 
+                id: 2, 
+                nameAr: "فاكهة النمر السريعة (Leopard)", 
+                nameEn: "Leopard Fruit", 
+                category: "fruit", 
+                price: 125, 
+                icon: "fa-paw", 
+                rarityAr: "أُسطوري Mythic", 
+                rarityEn: "Mythic",
+                descAr: "تمنحك سرعة حركة خارقة وضربات اشتباك متتالية خاطفة للعدو.", 
+                descEn: "Terrifying movement speed and lightning-fast combo attacks." 
+            },
+            { 
+                id: 3, 
+                nameAr: "فاكهة البوذا الواسعة (Buddha)", 
+                nameEn: "Buddha Fruit", 
+                category: "fruit", 
+                price: 75, 
+                icon: "fa-om", 
+                rarityAr: "أسطوري Legendary", 
+                rarityEn: "Legendary",
+                descAr: "الخيار الأول والأفضل لتطوير الليفل (Grinding) بمدى هجوم واسع ودفاع قوي.", 
+                descEn: "The absolute best choice for grinding and defensive range." 
+            },
+            { 
+                id: 4, 
+                nameAr: "سيف كاتانا المزدوج (CDK)", 
+                nameEn: "Cursed Dual Katana", 
+                category: "sword", 
+                price: 110, 
+                icon: "fa-khanda", 
+                rarityAr: "نادر جداً", 
+                rarityEn: "Ultra Rare",
+                descAr: "السيوف الأقوى والأكثر مرعباً في اللعبة بضربات قاطعة لا تقاوم.", 
+                descEn: "The strongest and most terrifying dual swords in the game." 
+            },
+            { 
+                id: 5, 
+                nameAr: "سيف دارك بليد (Dark Blade)", 
+                nameEn: "Dark Blade", 
+                category: "sword", 
+                price: 95, 
+                icon: "fa-sword", 
+                rarityAr: "أسطوري Legendary", 
+                rarityEn: "Legendary",
+                descAr: "السيف الأسطوري المضيء بتصميم قراصنة فريد وأصلي.", 
+                descEn: "The legendary glowing sword with a unique pirate design." 
+            },
+            { 
+                id: 6, 
+                nameAr: "تعزيز خبرة 2x (أسبوع كامل)", 
+                nameEn: "2x XP Boost (1 Week)", 
+                category: "boost", 
+                price: 35, 
+                icon: "fa-bolt", 
+                rarityAr: "دائم Permanent", 
+                rarityEn: "Permanent",
+                descAr: "ضاعف سرعة ليفلك ومكاسب الـ Mastery بشكل صاروخي طوال الأسبوع.", 
+                descEn: "Double your level speed and mastery gains instantly." 
+            }
+        ];
+
+        let currentLang = 'ar';
+        let cart = [];
+        let currentCategory = 'all';
+        let currentUser = null;
+        let isRegisterMode = false;
+        let selectedProductForModal = null;
+
+        // [هنا ترجمات واجهة المستخدم لتبديل اللغات فوراً]
+        const translations = {
+            ar: {
+                logoText: "Blox Bazaar",
+                langToggleBtn: "English 🌐",
+                cartBtnText: "الحقيبة",
+                loginText: "تسجيل الدخول",
+                heroTitle: "متجر فواكه وبحار <span>Blox Fruits الأسطوري</span>",
+                heroDesc: "استمتع بأقوى فواكه الشيطان الأسطورية، السيوف الخارقة، وتعزيزات الخبرة بأسعار طبيعية بالريال السعودي مع تسليم فوري وآمن!",
+                catAll: "كل العناصر",
+                catFruit: "فواكه الشيطان 🍎",
+                catSword: "السيوف الأسطورية ⚔️",
+                catBoost: "تعزيزات الخبرة ⚡",
+                searchPlaceholder: "ابحث عن فاكهة، سيف...",
+                cartHeaderTitle: "حقيبة المشتريات",
+                emptyCartText: "الحقيبة فارغة حالياً",
+                totalLabel: "المجموع:",
+                checkoutBtnText: "تأكيد الطلب ودفع بالريال",
+                modalHeaderTitle: "تفاصيل المنتج",
+                modalAddCartBtn: "إضافة إلى السلة",
+                authModalTitle: "ربط حساب روبلوكس",
+                labelRobloxName: "اسم اللاعب في روبلوكس (Roblox Username)",
+                labelEmail: "البريد الإلكتروني أو اسم المستخدم",
+                labelPass: "كلمة المرور",
+                authSubmitBtn: "تسجيل الدخول",
+                footerText: "Blox Fruits Grand Bazaar &copy; 2026 - غير مرتبطة رسمياً بشركة Roblox Corporation",
+                buyBtnText: "شراء"
+            },
+            en: {
+                logoText: "Blox Bazaar",
+                langToggleBtn: "العربية 🌐",
+                cartBtnText: "Cart",
+                loginText: "Sign In",
+                heroTitle: "Legendary <span>Blox Fruits</span> Marketplace",
+                heroDesc: "Get the strongest Mythical devil fruits, ultimate swords, and XP boosts with SAR currency and instant secure delivery!",
+                catAll: "All Items",
+                catFruit: "Devil Fruits 🍎",
+                catSword: "Legendary Swords ⚔️",
+                catBoost: "XP Boosts ⚡",
+                searchPlaceholder: "Search fruit, sword...",
+                cartHeaderTitle: "Shopping Cart",
+                emptyCartText: "Your cart is empty",
+                totalLabel: "Total:",
+                checkoutBtnText: "Confirm Order & Pay in SAR",
+                modalHeaderTitle: "Product Details",
+                modalAddCartBtn: "Add to Cart",
+                authModalTitle: "Link Roblox Account",
+                labelRobloxName: "Roblox Username",
+                labelEmail: "Email or Username",
+                labelPass: "Password",
+                authSubmitBtn: "Sign In",
+                footerText: "Blox Fruits Grand Bazaar &copy; 2026 - Not officially affiliated with Roblox Corporation",
+                buyBtnText: "Buy"
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => renderProducts(products));
+
+        // [وظيفة تغيير اللغة]
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const root = document.getElementById('htmlRoot');
+            root.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            root.setAttribute('lang', currentLang);
+            updateUITexts();
+            renderProducts(products);
+            updateCartUI();
+        }
+
+        function updateUITexts() {
+            const t = translations[currentLang];
+            document.getElementById('logoText').textContent = t.logoText;
+            document.getElementById('langToggleBtn').textContent = t.langToggleBtn;
+            document.getElementById('cartBtnText').textContent = t.cartBtnText;
+            if(!currentUser) document.getElementById('userNameDisplay').textContent = t.loginText;
+            document.getElementById('heroTitle').innerHTML = t.heroTitle;
+            document.getElementById('heroDesc').textContent = t.heroDesc;
+            document.getElementById('catAll').textContent = t.catAll;
+            document.getElementById('catFruit').textContent = t.catFruit;
+            document.getElementById('catSword').textContent = t.catSword;
+            document.getElementById('catBoost').textContent = t.catBoost;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('cartHeaderTitle').innerHTML = `<i class="fas fa-shopping-bag"></i> ${t.cartHeaderTitle}`;
+            document.getElementById('emptyCartText').textContent = t.emptyCartText;
+            document.getElementById('totalLabel').textContent = t.totalLabel;
+            document.getElementById('checkoutBtnText').textContent = t.checkoutBtnText;
+            document.getElementById('modalHeaderTitle').textContent = t.modalHeaderTitle;
+            document.getElementById('modalAddCartBtn').textContent = t.modalAddCartBtn;
+            document.getElementById('authModalTitle').innerHTML = `<i class="fas fa-user-lock"></i> ${t.authModalTitle}`;
+            document.getElementById('labelRobloxName').textContent = t.labelRobloxName;
+            document.getElementById('labelEmail').textContent = t.labelEmail;
+            document.getElementById('labelPass').textContent = t.labelPass;
+            document.getElementById('authSubmitBtn').textContent = t.authSubmitBtn;
+            document.getElementById('footerText').innerHTML = t.footerText;
+        }
+
+        // [رسم المنتجات في الشبكة]
+        function renderProducts(items) {
+            const grid = document.getElementById('productsGrid');
+            const t = translations[currentLang];
+            if (items.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">${currentLang==='ar'?'لم يتم العثور على نتائج':'No items found'}</div>`;
+                return;
+            }
+            grid.innerHTML = items.map(p => {
+                const name = currentLang === 'ar' ? p.nameAr : p.nameEn;
+                const desc = currentLang === 'ar' ? p.descAr : p.descEn;
+                const rarity = currentLang === 'ar' ? p.rarityAr : p.rarityEn;
+                return `
+                    <div class="product-card" onclick="openProductModal(${p.id})">
+                        <div class="product-icon-box">
+                            <span class="rarity-tag">${rarity}</span>
+                            <i class="fas ${p.icon}"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">${name}</h3>
+                            <p class="product-desc">${desc}</p>
+                            <div class="product-footer">
+                                <span class="product-price">${p.price} ر.س</span>
+                                <button class="buy-btn" onclick="event.stopPropagation(); openProductModal(${p.id})">${t.buyBtnText}</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // [فلترة الأقسام]
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applySearchFilter();
+        }
+
+        // [البحث الفوري]
+        function filterProducts() {
+            applySearchFilter();
+        }
+
+        function applySearchFilter() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            let result = products;
+            if (currentCategory !== 'all') {
+                result = result.filter(p => p.category === currentCategory);
+            }
+            if (query.trim() !== '') {
+                result = result.filter(p => p.nameAr.toLowerCase().includes(query) || p.nameEn.toLowerCase().includes(query));
+            }
+            renderProducts(result);
+        }
+
+        // [فتح واغلاق السلة الجانبية]
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('mainOverlay');
+            drawer.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // [إغلاق كل النوافذ المنبثقة والسلة]
+        function closeEverything() {
+            document.getElementById('cartDrawer').classList.remove('active');
+            document.getElementById('productModal').classList.remove('show');
+            document.getElementById('authModal').classList.remove('show');
+            document.getElementById('mainOverlay').classList.remove('active');
+        }
+
+        // [فتح نافذة تفاصيل المنتج دون تعليق]
+        function openProductModal(id) {
+            selectedProductForModal = products.find(p => p.id === id);
+            if (!selectedProductForModal) return;
+
+            document.getElementById('modalProductName').textContent = currentLang === 'ar' ? selectedProductForModal.nameAr : selectedProductForModal.nameEn;
+            document.getElementById('modalProductDesc').textContent = currentLang === 'ar' ? selectedProductForModal.descAr : selectedProductForModal.descEn;
+            document.getElementById('modalProductPrice').textContent = `${selectedProductForModal.price} ر.س`;
+            document.getElementById('modalProductIcon').innerHTML = `<i class="fas ${selectedProductForModal.icon}"></i>`;
+
+            document.getElementById('mainOverlay').classList.add('active');
+            document.getElementById('productModal').classList.add('show');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('show');
+            document.getElementById('mainOverlay').classList.remove('active');
+        }
+
+        // [إضافة العنصر للسلة من نافذة التفاصيل]
+        function addModalItemToCart() {
+            if (!selectedProductForModal) return;
+            addToCartDirect(selectedProductForModal.id);
+            closeProductModal();
+        }
+
+        function addToCartDirect(id) {
+            const item = products.find(p => p.id === id);
+            const exist = cart.find(i => i.id === id);
+            if (exist) exist.qty++;
+            else cart.push({ ...item, qty: 1 });
+            updateCartUI();
+            showToast(currentLang === 'ar' ? `تمت إضافة "${item.nameAr}" للحقيبة` : `Added to cart`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartItemsList');
+            const count = document.getElementById('cartCount');
+            const totalEl = document.getElementById('cartTotal');
+            const t = translations[currentLang];
+
+            count.textContent = cart.reduce((s, i) => s + i.qty, 0);
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); margin-top: 60px;">
+                        <i class="fas fa-box-open" style="font-size: 50px; margin-bottom: 12px; opacity: 0.3;"></i>
+                        <p>${t.emptyCartText}</p>
+                    </div>`;
+                totalEl.textContent = `0 ر.س`;
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = cart.map(i => {
+                total += i.price * i.qty;
+                const name = currentLang === 'ar' ? i.nameAr : i.nameEn;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-icon"><i class="fas ${i.icon}"></i></div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${name}</div>
+                            <div class="cart-item-price">${i.price * i.qty} ر.س</div>
+                            <div class="qty-ctrl">
+                                <button onclick="changeQty(${i.id}, -1)">-</button>
+                                <span>${i.qty}</span>
+                                <button onclick="changeQty(${i.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button class="del-btn" onclick="removeCartItem(${i.id})"><i class="fas fa-trash-alt"></i></button>
+                    </div>`;
+            }).join('');
+            totalEl.textContent = `${total} ر.س`;
+        }
+
+        // [إتمام الطلب والدفع بالريال]
+        function checkoutOrder() {
+            if (cart.length === 0) {
+                alert(currentLang === 'ar' ? 'الحقيبة فارغة' : 'Cart is empty');
+                return;
+            }
+            toggleCartDrawer();
+            cart = [];
+            updateCartUI();
+            showToast(currentLang === 'ar' ? 'تم استلام طلبك بنجاح! سيتم التوصيل الفوري بالريال' : 'Order placed successfully!');
+        }
+
+        // [فتح نافذة تسجيل الدخول]
+        function openAuthModal(mode) {
+            isRegisterMode = (mode === 'register');
+            updateAuthModalUI();
+            closeEverything();
+            document.getElementById('mainOverlay').classList.add('active');
+            document.getElementById('authModal').classList.add('show');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('show');
+            document.getElementById('mainOverlay').classList.remove('active');
+        }
+
+        function toggleAuthMode() {
+            isRegisterMode = !isRegisterMode;
+            updateAuthModalUI();
+        }
+
+        function updateAuthModalUI() {
+            const title = document.getElementById('authModalTitle');
+            const group = document.getElementById('regNameGroup');
+            const btn = document.getElementById('authSubmitBtn');
+            const sw = document.getElementById('authSwitchText');
+            if (isRegisterMode) {
+                title.innerHTML = `<i class="fas fa-user-plus"></i> ${currentLang==='ar'?'إنشاء حساب جديد':'Create Account'}`;
+                group.style.display = 'block';
+                btn.textContent = currentLang==='ar'?'إنشاء الحساب':'Create';
+                sw.innerHTML = currentLang==='ar' ? 'لديك حساب؟ <span onclick="toggleAuthMode()">تسجيل الدخول</span>' : 'Have an account? <span onclick="toggleAuthMode()">Sign In</span>';
+            } else {
+                title.innerHTML = `<i class="fas fa-user-lock"></i> ${translations[currentLang].authModalTitle}`;
+                group.style.display = 'none';
+                btn.textContent = translations[currentLang].authSubmitBtn;
+                sw.innerHTML = currentLang==='ar' ? 'ليس لديك حساب؟ <span onclick="toggleAuthMode()">إنشاء حساب جديد</span>' : 'No account? <span onclick="toggleAuthMode()">Create Account</span>';
+            }
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value;
+            let name = email.split('@')[0];
+            if (isRegisterMode) {
+                const custom = document.getElementById('regName').value;
+                if (custom) name = custom;
+            }
+            currentUser = { name };
+            document.getElementById('userNameDisplay').textContent = currentUser.name;
+            closeEverything();
+            showToast(currentLang === 'ar' ? `أهلاً بك يا ${currentUser.name}!` : `Welcome ${currentUser.name}!`);
+        }
+
+        // [إشعار Toast]
+        function showToast(msg) {
+            const t = document.getElementById('toastBox');
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3500);
+        }
+    </script>
+</body>
+</html>
